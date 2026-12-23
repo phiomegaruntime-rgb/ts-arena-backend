@@ -6,7 +6,9 @@ from app.services import arena_score as arena
 
 
 @pytest.mark.parametrize("a,b", [(1.0, 1.5), (1e308, 1.5e308),
-                                 (1.5e308, 1e308), (1e308, 1e308)])
+                                 (1.5e308, 1e308), (1e308, 1e308),
+                                 (1.171931700595739e308, 6.257614342665768e307),
+                                 (6.257614342665768e307, 1.171931700595739e308)])
 def test_pair_outcome_preserves_finite_error_ratio(a, b):
     scale = max(a, b)
     expected = (b / scale) / ((a / scale) + (b / scale))
